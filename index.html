@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eino — Full Stack & Product Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2eb;
+    --cream: #ede9df;
+    --accent: #c84b2f;
+    --muted: #7a7268;
+    --border: #d6d0c4;
+    --card: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(245,242,235,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .nav-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 3rem; padding-top: 80px; max-width: 780px; }
+  .hero-text { max-width: 660px; }
+  .hero-label { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+  .hero-label::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.05; margin-bottom: 1.6rem; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.4rem; line-height: 1.75; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--ink); color: var(--paper); padding: 0.9rem 2rem; text-decoration: none; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s, transform 0.2s; }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-2px); }
+  .hero-cta::after { content: '→'; }
+  .stat-row { display: flex; gap: 3rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .stat { }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--accent); display: block; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  section { padding: 6rem 3rem; }
+  .section-header { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 3.5rem; }
+  .section-num { font-family: 'Playfair Display', serif; font-size: 0.9rem; color: var(--accent); font-style: italic; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.15; }
+  .section-line { flex: 1; height: 1px; background: var(--border); margin-left: auto; max-width: 200px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); }
+  .service-card { background: var(--card); padding: 2.4rem 2rem; transition: background 0.2s; }
+  .service-card:hover { background: var(--cream); }
+  .service-icon { width: 2.4rem; height: 2.4rem; margin-bottom: 1.2rem; color: var(--accent); }
+  .service-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.7rem; }
+  .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  #projects { background: var(--cream); }
+  .projects-list { display: flex; flex-direction: column; gap: 2px; }
+  .project-item { background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+  .project-header { display: grid; grid-template-columns: 1fr auto; align-items: start; padding: 2.2rem 2.4rem; cursor: pointer; gap: 2rem; transition: background 0.2s; }
+  .project-header:hover { background: #faf8f4; }
+  .project-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+  .project-client { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+  .project-tag { font-size: 0.68rem; padding: 0.2rem 0.6rem; border: 1px solid var(--border); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .project-oneliner { font-size: 0.92rem; color: var(--muted); }
+  .project-toggle { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-top: 0.2rem; transition: color 0.2s; }
+  .project-toggle svg { transition: transform 0.3s; }
+  .project-item.open .project-toggle svg { transform: rotate(180deg); }
+  .project-item.open .project-toggle { color: var(--accent); }
+  .project-body { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1); }
+  .project-body-inner { padding: 2rem 2.4rem 2.4rem; display: grid; grid-template-columns: 1fr; gap: 2.4rem; border-top: 1px solid var(--border); }
+
+  .project-image { display: none; }
+  .project-body-inner > div:first-child { display: none; }
+  .project-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .project-image-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .project-image-placeholder svg { opacity: 0.25; }
+
+  .project-details { display: flex; flex-direction: column; gap: 1.4rem; }
+  .detail-block h4 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; font-weight: 500; }
+  .detail-block p, .detail-block li { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+  .detail-block ul { padding-left: 1.1rem; }
+  .detail-block li { margin-bottom: 0.3rem; }
+
+  .impact-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: #f0f9f4; border: 1px solid #b8dfc8; color: #2d7a4f; padding: 0.35rem 0.8rem; font-size: 0.78rem; margin-top: 0.3rem; margin-right: 0.4rem; }
+  .impact-pill::before { content: '✓'; font-weight: 500; }
+
+  .tech-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+  .tech-pill { font-size: 0.72rem; padding: 0.2rem 0.65rem; background: var(--cream); border: 1px solid var(--border); color: var(--muted); }
+
+  .about-grid { max-width: 860px; }
+  .about-text { padding-top: 0; }
+  .about-text p { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.4rem; }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+
+  .skills-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+  .skills-col h4 { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; font-weight: 500; }
+  .skills-col ul { list-style: none; }
+  .skills-col li { font-size: 0.88rem; color: var(--muted); padding: 0.3rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .skills-col li::before { content: '—'; color: var(--accent); font-size: 0.75rem; }
+
+  #contact { background: var(--ink); color: var(--paper); }
+  #contact .section-num { color: #c84b2f; }
+  #contact h2 { color: var(--paper); }
+  #contact .section-line { background: #3a3830; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-sub { font-size: 1.05rem; color: #9a9488; line-height: 1.8; margin-bottom: 2.5rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: #9a9488; font-size: 0.9rem; transition: color 0.2s; padding: 0.7rem 0; border-bottom: 1px solid #2a2820; }
+  .contact-link:hover { color: var(--paper); }
+  .contact-link span { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; min-width: 4rem; }
+  .contact-right { padding-top: 0.5rem; }
+
+  .availability-badge { display: inline-flex; align-items: center; gap: 0.6rem; border: 1px solid #3a3830; padding: 0.6rem 1.2rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9488; margin-bottom: 2rem; }
+  .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: #4caf7d; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .footer-bottom { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #2a2820; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #5a5850; }
+
+  .fade-in { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero-photo { max-width: 280px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .project-body-inner { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo { max-width: 320px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .skills-row { grid-template-columns: 1fr; }
+    .project-header { grid-template-columns: 1fr; }
+    .project-toggle { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Eino</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text fade-in">
+    <div class="hero-label">Available for hire · Cape Town, SA</div>
+    <h1>Full Stack &amp; <em>Product</em> Engineer</h1>
+    <p class="hero-sub">I build products end-to-end — from the first database schema to the UI that ships. I own the full stack and care about what gets built, not just how it's built. Based in Cape Town, working with clients worldwide.</p>
+    <a href="#contact" class="hero-cta">Get in touch</a>
+    <div class="stat-row fade-in" style="transition-delay: 0.2s">
+      <div class="stat"><span class="stat-num">7+</span><span class="stat-label">Projects shipped</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Clients served</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Countries</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2>What I Do</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+      <div class="service-title">Business Automation</div>
+      <p class="service-desc">I map out how your business works today, then build software that removes the manual, repetitive steps — so your team can focus on the work that actually matters.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <div class="service-title">AI-Powered Products</div>
+      <p class="service-desc">I build AI features that go beyond the demo — production pipelines that generate, process, and deliver real outputs that users can rely on day to day.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <div class="service-title">System Integrations</div>
+      <p class="service-desc">I connect your tools and platforms so data flows between them automatically — no more copy-pasting between systems or chasing teams for updates.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2>Selected Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-list">
+
+    <!-- FUTUREGROUP -->
+    <div class="project-item fade-in">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div>
+          <div class="project-meta">
+            <span class="project-client">Future Group UK</span>
+            <span class="project-tag">Business Automation</span>
+            <span class="project-tag">Enterprise</span>
+          </div>
+          <div class="project-title">PPM Agreement Management System</div>
+          <div class="project-oneliner">Replaced a manual, spreadsheet-based contract process with a fully automated digital platform — cutting processing time from weeks to days.</div>
+        </div>
+        <div class="project-toggle">More detail <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <div class="project-image">
+              <!-- REPLACE: <img src="futuregroup-screenshot.jpg" alt="Future Group PPM Platform"> -->
+              <div class="project-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span>Dashboard screenshot</span></div>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="detail-block"><h4>The Problem</h4><p>Future Group — a UK property maintenance company — managed all their client maintenance agreements manually. Costs were chased by email, approvals happened over phone calls, and contracts were signed on paper. The process took 2–3 weeks and created constant bottlenecks.</p></div>
+            <div class="detail-block"><h4>What I Built</h4><p>A complete digital platform covering seven phases of development — from internal staff login through to a client-facing portal. The system now handles the entire contract lifecycle: drafting agreements, collecting costs from each department, getting client sign-off digitally, and tracking renewals automatically.</p></div>
+            <div class="detail-block"><h4>Impact</h4><div><span class="impact-pill">85% reduction in manual processing time</span><span class="impact-pill">Processing time cut from 2–3 weeks to 3–5 days</span><span class="impact-pill">94% automated renewal rate</span><span class="impact-pill">Full legal compliance with digital audit trail</span></div></div>
+            <div class="detail-block"><h4>Technical Detail</h4><p>Multi-role access system (internal managers, department heads, external clients), automated email notifications at every workflow step, OneDrive backup integration, PDF generation with digital signatures, scheduled renewal reminders, division manager dashboards.</p><div class="tech-list"><span class="tech-pill">React</span><span class="tech-pill">Django</span><span class="tech-pill">PostgreSQL</span><span class="tech-pill">OneDrive API</span><span class="tech-pill">CRON jobs</span><span class="tech-pill">PDF generation</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BROKERKIT -->
+    <div class="project-item fade-in">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div>
+          <div class="project-meta">
+            <span class="project-client">BrokerKit / RecruitFlow</span>
+            <span class="project-tag">Integration</span>
+            <span class="project-tag">Automation</span>
+          </div>
+          <div class="project-title">Candidate Submission Webhook System</div>
+          <div class="project-oneliner">Built a real-time data pipeline so candidate applications flow automatically into any external tool clients use — no manual export needed.</div>
+        </div>
+        <div class="project-toggle">More detail <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <div class="project-image">
+              <!-- REPLACE: <img src="brokerkit-screenshot.jpg" alt="BrokerKit Integration UI"> -->
+              <div class="project-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Integration settings UI</span></div>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="detail-block"><h4>The Problem</h4><p>RecruitFlow's customers needed candidate data to flow automatically into their own tools (CRMs, automation workflows). Without this, teams copied data between systems manually — slow, error-prone, and unscalable.</p></div>
+            <div class="detail-block"><h4>What I Built</h4><p>A webhook system that fires the moment a candidate applies — sending their full profile, resume link, and job details to wherever the client specifies. I also migrated resume storage to cloud (Cloudflare R2) so files are always accessible, and added retry logic so deliveries never silently fail.</p></div>
+            <div class="detail-block"><h4>Impact</h4><div><span class="impact-pill">Zero manual data transfer for recruiting teams</span><span class="impact-pill">Automatic retries on failed deliveries</span><span class="impact-pill">Non-technical users can configure without developer help</span></div></div>
+            <div class="detail-block"><h4>Technical Detail</h4><p>Exponential backoff retry (1, 5, 15 min intervals), 60 req/min rate limiting, configurable UI for non-technical admins, resume migration from local filesystem to Cloudflare R2 object storage.</p><div class="tech-list"><span class="tech-pill">Django</span><span class="tech-pill">Webhooks</span><span class="tech-pill">Cloudflare R2</span><span class="tech-pill">REST API</span><span class="tech-pill">Retry logic</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEBWRITER -->
+    <div class="project-item fade-in">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div>
+          <div class="project-meta">
+            <span class="project-client">Webwriter Beta</span>
+            <span class="project-tag">AI Product</span>
+            <span class="project-tag">Full Stack</span>
+          </div>
+          <div class="project-title">AI Novel Writing Platform</div>
+          <div class="project-oneliner">A writing platform that uses AI to automatically track characters, locations, and plot threads across long-form fiction — so writers never lose continuity.</div>
+        </div>
+        <div class="project-toggle">More detail <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <div class="project-image">
+              <!-- REPLACE: <img src="webwriter-screenshot.jpg" alt="Webwriter Platform"> -->
+              <div class="project-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Platform screenshot</span></div>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="detail-block"><h4>The Problem</h4><p>Writing long-form fiction means keeping track of dozens of characters, places, and relationships across hundreds of chapters. Doing this manually is a constant source of errors and rewrites.</p></div>
+            <div class="detail-block"><h4>What I Built</h4><p>An AI-backed system that reads each new chapter as it's written and automatically updates a story wiki — character profiles, location descriptions, plot events. Writers get a live reference that stays accurate without manual upkeep. I also built the auth system and real-time collaborative editing layer.</p></div>
+            <div class="detail-block"><h4>Impact</h4><div><span class="impact-pill">60% reduction in frontend processing time</span><span class="impact-pill">Automatic tracking across all chapters</span><span class="impact-pill">Real-time collaboration with conflict resolution</span></div></div>
+            <div class="detail-block"><h4>Technical Detail</h4><p>Background task queue (Celery) for AI processing, OpenAI for wiki reconciliation, Auth0 JWT authentication, Redis session caching, optimistic UI updates.</p><div class="tech-list"><span class="tech-pill">Next.js</span><span class="tech-pill">Django Ninja</span><span class="tech-pill">OpenAI API</span><span class="tech-pill">Celery</span><span class="tech-pill">Redis</span><span class="tech-pill">Auth0</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK COVER GENERATOR -->
+    <div class="project-item fade-in">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div>
+          <div class="project-meta">
+            <span class="project-client">Independent</span>
+            <span class="project-tag">AI Product</span>
+            <span class="project-tag">Consumer App</span>
+          </div>
+          <div class="project-title">AI Book Cover Generator</div>
+          <div class="project-oneliner">A self-built product that lets authors generate professional book cover designs in minutes. Reached 30 users in the first week with no marketing.</div>
+        </div>
+        <div class="project-toggle">More detail <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <div class="project-image">
+              <!-- REPLACE: <img src="bookcovergen-screenshot.jpg" alt="Book Cover Generator"> -->
+              <div class="project-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="2" width="12" height="20" rx="1"/><path d="M15 6h4a1 1 0 011 1v13a1 1 0 01-1 1h-4"/></svg><span>App screenshot</span></div>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="detail-block"><h4>The Problem</h4><p>Indie authors and small publishers can't afford professional designers for every book. Most AI tools generate one-off images with no memory — you can't revisit or iterate on previous outputs.</p></div>
+            <div class="detail-block"><h4>What I Built</h4><p>A complete product: a modern frontend where users request covers, explore style options, and iterate. The backend orchestrates AI image generation, downloads outputs, stores them permanently in cloud storage, and returns stable links — so results never vanish and can be shared or revisited later.</p></div>
+            <div class="detail-block"><h4>Impact</h4><div><span class="impact-pill">30 users in first week, zero marketing spend</span><span class="impact-pill">Persistent outputs — results never expire</span><span class="impact-pill">Full AI generation-to-storage pipeline in production</span></div></div>
+            <div class="detail-block"><h4>Technical Detail</h4><p>AI image generation via Replicate API, outputs stored to Cloudflare R2 (replacing ephemeral provider URLs), stable public links returned to frontend and persisted to database for session persistence.</p><div class="tech-list"><span class="tech-pill">Next.js</span><span class="tech-pill">Django Ninja</span><span class="tech-pill">Replicate API</span><span class="tech-pill">Cloudflare R2</span><span class="tech-pill">PostgreSQL</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPTIONENGINE -->
+    <div class="project-item fade-in">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div>
+          <div class="project-meta">
+            <span class="project-client">CaptionEngine</span>
+            <span class="project-tag">AI Product</span>
+            <span class="project-tag">Video Processing</span>
+          </div>
+          <div class="project-title">Automated Video Captioning Tool</div>
+          <div class="project-oneliner">Upload a video, get back a fully captioned, branded MP4 ready to post — no timeline editing, no manual subtitle work required.</div>
+        </div>
+        <div class="project-toggle">More detail <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <div class="project-image">
+              <!-- REPLACE: <img src="captionengine-screenshot.jpg" alt="CaptionEngine Dashboard"> -->
+              <div class="project-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Dashboard screenshot</span></div>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="detail-block"><h4>The Problem</h4><p>Adding accurate captions to videos is tedious — transcription, timing, formatting, rendering — typically taking hours per video. Content teams either skip captions or pay for expensive editing services.</p></div>
+            <div class="detail-block"><h4>What I Built</h4><p>A web tool that automates the entire captioning pipeline end-to-end. Upload a video, choose a caption style, and receive a finished branded MP4 — saved to a personal dashboard for download and reuse.</p></div>
+            <div class="detail-block"><h4>Impact</h4><div><span class="impact-pill">Hours of editing reduced to minutes</span><span class="impact-pill">Full caption-to-export pipeline automated</span><span class="impact-pill">Multi-language transcript support</span></div></div>
+            <div class="detail-block"><h4>Technical Detail</h4><p>Deepgram ASR for transcription, FFmpeg/MoviePy for caption rendering and video export, threaded background processing for non-blocking uploads, user dashboard with history and downloads.</p><div class="tech-list"><span class="tech-pill">Django</span><span class="tech-pill">Deepgram API</span><span class="tech-pill">FFmpeg</span><span class="tech-pill">MoviePy</span><span class="tech-pill">Tailwind CSS</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAURINE RBAC -->
+    <div class="project-item fade-in">
+      <div class="project-header" onclick="toggleProject(this)">
+        <div>
+          <div class="project-meta">
+            <span class="project-client">Taurine Technologies</span>
+            <span class="project-tag">Security</span>
+            <span class="project-tag">Enterprise</span>
+          </div>
+          <div class="project-title">Role-Based Access Control System</div>
+          <div class="project-oneliner">Redesigned who can see and do what inside a network management platform — making it safe for organisations with multiple sites and teams to share one system.</div>
+        </div>
+        <div class="project-toggle">More detail <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div>
+            <div class="project-image">
+              <!-- REPLACE: <img src="taurine-screenshot.jpg" alt="Taurine RBAC Interface"> -->
+              <div class="project-image-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><span>Admin panel screenshot</span></div>
+            </div>
+          </div>
+          <div class="project-details">
+            <div class="detail-block"><h4>The Problem</h4><p>The Axon Controller platform (used for network management) had no meaningful access controls. Any user could see and modify anything — a security risk for enterprise clients managing multiple locations.</p></div>
+            <div class="detail-block"><h4>What I Built</h4><p>A complete permissions system: superusers manage all users and sites, managers see only their assigned locations, standard users are restricted to view-only. Built a full user management interface for admins, with all restrictions enforced server-side so they can't be bypassed.</p></div>
+            <div class="detail-block"><h4>Impact</h4><div><span class="impact-pill">Enterprise-grade access control implemented</span><span class="impact-pill">All data filtered server-side — no client bypass possible</span><span class="impact-pill">Full user management UI for non-technical admins</span></div></div>
+            <div class="detail-block"><h4>Technical Detail</h4><p>Route guards, reusable permission utility hooks, server-side API filtering by site_id, 403/401 handling, Create/Edit/Delete user forms with zod validation. Delivered within a 64–80 hour scoped engagement.</p><div class="tech-list"><span class="tech-pill">React</span><span class="tech-pill">TypeScript</span><span class="tech-pill">REST API</span><span class="tech-pill">Zod</span><span class="tech-pill">SWR</span><span class="tech-pill">Tailwind CSS</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2>About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I'm a full stack engineer based in Cape Town, currently finishing a <strong>BScEng in Mechatronic Engineering at UCT</strong> — a degree that sharpened how I think about systems, constraints, and real-world tradeoffs.</p>
+      <p>I work across the full product surface: <strong>backend APIs, database design, frontend UIs, and the integrations that connect them</strong>. I've shipped enterprise workflow platforms, real-time data pipelines, and consumer products — all delivered remotely for clients in the UK, USA, and South Africa.</p>
+      <p>What I care about most is the product, not just the code. I think about user flows, edge cases, and what happens at scale — not just whether the tests pass. I take ownership of what I build.</p>
+      <div class="skills-row">
+        <div class="skills-col">
+          <h4>Technical</h4>
+          <ul>
+            <li>Python / Django</li>
+            <li>React / Next.js / TypeScript</li>
+            <li>PostgreSQL / Redis</li>
+            <li>AI APIs (OpenAI, Replicate, Deepgram)</li>
+            <li>Docker / CI/CD / GitHub Actions</li>
+            <li>Cloud storage (Cloudflare R2, S3)</li>
+          </ul>
+        </div>
+        <div class="skills-col">
+          <h4>How I work</h4>
+          <ul>
+            <li>Remote-first, async-friendly</li>
+            <li>Clear written communication</li>
+            <li>End-to-end project ownership</li>
+            <li>Fast, self-directed learner</li>
+            <li>Production-minded from day one</li>
+            <li>Works across technical &amp; business teams</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2>Get in Touch</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="fade-in">
+      <p class="contact-sub">I'm open to freelance projects, contract work, and full-time roles. If you're looking for someone who can own a feature end-to-end, ship a product from scratch, or bring engineering rigour to an early team — let's talk.</p>
+      <div class="contact-links">
+        <a href="/cdn-cgi/l/email-protection#9ffaf6f1f0f2eff6dff8f2fef6f3b1fcf0f2" class="contact-link"><span>Email</span><span class="__cf_email__" data-cfemail="14717d7a7b79647d547379757d783a777b79">[email&#160;protected]</span></a>
+        <a href="https://github.com" target="_blank" class="contact-link"><span>GitHub</span>github.com/eino</a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link"><span>LinkedIn</span>linkedin.com/in/eino</a>
+        <a class="contact-link"><span>Location</span>Cape Town, South Africa</a>
+      </div>
+    </div>
+    <div class="contact-right fade-in" style="transition-delay: 0.1s">
+      <div class="availability-badge"><div class="availability-dot"></div>Available for new work</div>
+      <p style="color: #9a9488; font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.5rem;">I typically respond within 24 hours. For project enquiries, a brief description of what you're building and your timeline is helpful.</p>
+      <p style="color: #5a5850; font-size: 0.8rem; line-height: 1.7;">Based in Cape Town (SAST, UTC+2). Available for remote work globally. Open to part-time, contract, or full-time arrangements.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Eino — Full Stack &amp; Product Engineer</span>
+    <span>Cape Town, South Africa · 2026</span>
+  </div>
+</section>
+
+<script>
+  window.toggleProject = function(header) {
+    const item = header.closest('.project-item');
+    const body = item.querySelector('.project-body');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.project-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.project-body').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
